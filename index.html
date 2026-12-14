@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Amazon.in-clone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="navbar">
+  <div class="nav-logo border" onclick="location.reload()"></div>
+  <div class="nav-address border">
+    <span>Deliver to</span>
+    <span><i class="fas fa-map-marker-alt"></i> India</span>
+  </div>
+  <div class="nav-search">
+    <select id="search-category">
+      <option value="All">All</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Fashion">Fashion</option>
+      <option value="Home & Kitchen">Home & Kitchen</option>
+      <option value="Mobiles">Mobiles</option>
+      <option value="Computers">Computers</option>
+    </select>
+    <input type="text" id="search-input" placeholder="Search Amazon.in">
+    <button id="search-btn"><i class="fas fa-search"></i></button>
+  </div>
+
+  <div class="nav-account border" id="nav-account">
+    <span id="user-greeting">Hello, Sign in</span>
+    <span>Account & Lists</span>
+  </div>
+
+  <div class="nav-returns border" id="nav-orders">
+    <span>Returns</span>
+    <span>& Orders</span>
+  </div>
+
+  <div class="nav-wishlist border" id="nav-wishlist">
+    <i class="fas fa-heart"></i>
+    <span class="badge" id="wishlist-count">0</span>
+  </div>
+
+  <div class="nav-cart border" id="nav-cart">
+    <i class="fas fa-shopping-cart cart-icon"></i>
+    <span class="badge" id="cart-count">0</span>
+    <span>Cart</span>
+  </div>
+
+  <div class="nav-dark border" id="nav-dark" title="Toggle Dark Mode">
+    <i class="fas fa-moon"></i>
+  </div>
+
+  <!-- Admin button (hidden-ish) -->
+  <div class="nav-dark border" id="nav-admin" title="Admin Panel">
+    <i class="fas fa-user-shield"></i>
+  </div>
+</div>
+
+<div class="secondary-nav">
+  <a href="#"><i class="fas fa-bars"></i> All</a>
+  <a href="#">Amazon MiniTV</a>
+  <a href="#">Sell</a>
+  <a href="#">Best Sellers</a>
+  <a href="#">Today's Deals</a>
+  <a href="#">Mobiles</a>
+  <a href="#">Electronics</a>
+  <a href="#">Home & Kitchen</a>
+  <a href="#">Fashion</a>
+  <a href="#">Prime</a>
+  <a href="#">New Releases</a>
+  <a href="#">Customer Service</a>
+</div>
+
+<!-- SLIDER -->
+<div class="slider-container">
+  <div class="slider" id="slider">
+    <div class="slide"><img src="banner-1.jpeg" alt="Banner 1"></div>
+    <div class="slide"><img src="banner-2.jpeg" alt="Banner 2"></div>
+    <div class="slide"><img src="banner-3.jpeg" alt="Banner 3"></div>
+    <div class="slide"><img src="banner-4.jpeg" alt="Banner 4"></div>
+  </div>
+  <div class="prev" onclick="changeSlide(-1)">&#10094;</div>
+  <div class="next" onclick="changeSlide(1)">&#10095;</div>
+  <div class="dots" id="dots-container"></div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="section-title">Up to 60% off | Automotive & Home essentials</div>
+  <div class="row" id="row1"></div>
+
+  <div class="section-title">Best Sellers in Home & Kitchen</div>
+  <div class="row" id="row2"></div>
+
+  <div class="section-title">Customers' Most-Loved Fashion</div>
+  <div class="row" id="row3"></div>
+
+  <div class="section-title">Best Sellers in Computers & Accessories</div>
+  <div class="row" id="row4"></div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cart-drawer">
+  <div class="drawer-header">
+    <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+    <button class="close-btn" id="close-cart">&times;</button>
+  </div>
+  <div class="drawer-body" id="cart-items"></div>
+  <div class="drawer-footer">
+    <div class="cart-total">Total: <span id="cart-total">₹0</span></div>
+    <button class="primary-btn" id="checkout-btn">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- WISHLIST DRAWER -->
+<aside class="drawer" id="wishlist-drawer">
+  <div class="drawer-header">
+    <h2><i class="fas fa-heart"></i> Wishlist</h2>
+    <button class="close-btn" id="close-wishlist">&times;</button>
+  </div>
+  <div class="drawer-body" id="wishlist-items"></div>
+</aside>
+
+<!-- ORDERS DRAWER -->
+<aside class="drawer" id="orders-drawer">
+  <div class="drawer-header">
+    <h2><i class="fas fa-box"></i> Your Orders</h2>
+    <button class="close-btn" id="close-orders">&times;</button>
+  </div>
+  <div class="drawer-body" id="orders-items"></div>
+</aside>
+
+<!-- ADMIN DRAWER -->
+<aside class="drawer" id="admin-drawer">
+  <div class="drawer-header" style="background:#B12704;">
+    <h2><i class="fas fa-user-shield"></i> Admin Panel</h2>
+    <button class="close-btn" id="close-admin">&times;</button>
+  </div>
+  <div class="drawer-body" id="admin-content"></div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkout-modal">
+  <div class="modal-content">
+    <div class="drawer-header">
+      <h2>Checkout</h2>
+      <button class="close-btn" id="close-checkout">&times;</button>
+    </div>
+    <form id="checkout-form">
+      <h3>Shipping Address</h3>
+      <input type="text" id="ship-name" placeholder="Full Name" required>
+      <input type="text" id="ship-address" placeholder="Address" required>
+      <input type="text" id="ship-city" placeholder="City" required>
+      <input type="text" id="ship-pin" placeholder="PIN Code" required>
+
+      <h3>Payment Method</h3>
+      <label><input type="radio" name="payment" value="COD" checked> Cash on Delivery</label>
+      <label><input type="radio" name="payment" value="Card"> Credit/Debit Card</label>
+      <label><input type="radio" name="payment" value="UPI"> UPI</label>
+
+      <div class="checkout-summary">
+        <div>Items Total: <span id="checkout-subtotal">₹0</span></div>
+        <div>Delivery: <span>FREE</span></div>
+        <div class="grand-total">Grand Total: <span id="checkout-total">₹0</span></div>
+      </div>
+      <button type="submit" class="primary-btn">Place Order</button>
+    </form>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="login-modal">
+  <div class="modal-content">
+    <div class="drawer-header">
+      <h2>Sign In</h2>
+      <button class="close-btn" id="close-login">&times;</button>
+    </div>
+    <form id="login-form">
+      <input type="text" id="login-name" placeholder="Your Name" required>
+      <input type="email" id="login-email" placeholder="Email" required>
+      <button type="submit" class="primary-btn">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal" id="product-modal">
+  <div class="modal-content product-modal-content">
+    <div class="drawer-header">
+      <h2>Product Details</h2>
+      <button class="close-btn" id="close-product">&times;</button>
+    </div>
+    <div id="product-detail-body"></div>
+  </div>
+</div>
+
+<!-- RETURN MODAL -->
+<div class="modal" id="return-modal">
+  <div class="modal-content">
+    <div class="drawer-header">
+      <h2>Return Order</h2>
+      <button class="close-btn" id="close-return">&times;</button>
+    </div>
+    <form id="return-form">
+      <p id="return-order-info" style="padding:0 1.2rem;font-size:0.9rem;color:#555;"></p>
+      <h3 style="padding:0 1.2rem;">Reason for Return</h3>
+      <div style="padding:0 1.2rem;display:flex;flex-direction:column;gap:8px;">
+        <label><input type="radio" name="return-reason" value="Damaged product" required> Damaged product</label>
+        <label><input type="radio" name="return-reason" value="Wrong item delivered"> Wrong item delivered</label>
+        <label><input type="radio" name="return-reason" value="Quality issue"> Quality issue</label>
+        <label><input type="radio" name="return-reason" value="No longer needed"> No longer needed</label>
+      </div>
+      <button type="submit" class="primary-btn" style="margin:1.2rem;">Submit Return Request</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p>Amazon.in Clone | Frontend Practice Project | Designed with HTML, CSS, JS</p>
+  <p>©2026 (demo purposes only) <b style="color: rgb(48, 247, 4);">MD KAMRAN.</b></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
